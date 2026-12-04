@@ -34,3 +34,15 @@ grep CONFIG_CAN /boot/config-$(uname -r)
 - CAN utilities are available for SocketCAN testing.
 - Kernel CAN support is enabled.
 - The kernel build directory exists and points to the matching headers.
+
+### Initial Kernel Module Test
+Created a basic Linux kernel module (`esp32can.c`) and a Makefile to test the development environment.
+
+**Tasks completed:**
+- Compiled the module using `make`.
+- Loaded it into the kernel using `insmod`.
+- Verified it using `lsmod` and `dmesg`.
+- Unloaded it using `rmmod`.
+
+**Result:** Successfully compiled, loaded, and unloaded `esp32can.ko` on Ubuntu 26.04.
+**Purpose:** Confirmed that the environment is ready for developing the actual CAN bus kernel driver.
