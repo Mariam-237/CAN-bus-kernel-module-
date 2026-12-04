@@ -1,0 +1,36 @@
+### Ubuntu Development Environment Setup
+OS: Ubuntu 26.04 LTS
+Kernel: Linux 7.0.0-44-generic
+
+#### Install required packages
+sudo apt update
+sudo apt install -y \
+    build-essential \
+    linux-headers-$(uname -r) \
+    git \
+    can-utils \
+    iproute2
+
+#### Verify installations
+# Check GCC
+gcc --version
+# Check Make
+make --version
+# Check Git
+git --version
+# Check CAN utilities
+candump -h
+# Check kernel version
+uname -r
+# Check kernel headers
+ls -l /lib/modules/$(uname -r)/build
+# Check CAN kernel configuration
+grep CONFIG_CAN /boot/config-$(uname -r)
+
+#### Expected results
+- GCC and Make are available for compiling kernel modules.
+- Matching Linux kernel headers are installed.
+- Git is available for version control.
+- CAN utilities are available for SocketCAN testing.
+- Kernel CAN support is enabled.
+- The kernel build directory exists and points to the matching headers.
